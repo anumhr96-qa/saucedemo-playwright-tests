@@ -29,8 +29,8 @@ def test_tc07_details_match_the_list(shop):
     price = shop.prices.first.inner_text()
     image = shop.page.locator(".inventory_item img").first.get_attribute("src")
     shop.names.first.click()
-    expect(shop.names).to_have_text(name)
-    expect(shop.prices).to_have_text(price)
+    expect(shop.names).to_have_text([name])
+    expect(shop.prices).to_have_text([price])
     expect(shop.page.locator(".inventory_details_img")).to_have_attribute("src", image)
 
 
@@ -51,4 +51,4 @@ def test_tc10_cart_kept_after_browsing(shop):
     shop.names.nth(1).click()
     shop.page.get_by_test_id("back-to-products").click()
     shop.open_cart()
-    expect(shop.names).to_have_text("Sauce Labs Backpack")
+    expect(shop.names).to_have_text(["Sauce Labs Backpack"])
