@@ -15,9 +15,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - run: pytest -v
+      - run: pytest -v --video=on --slowmo 500
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
-          name: failure-evidence
+          name: test-videos
           path: test-results/
